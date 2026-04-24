@@ -13,21 +13,17 @@ opens for you to log in. The session is persisted locally so subsequent runs
 
 Requires Python 3.10+.
 
-```bash
-cd monitoring
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-playwright install chromium
-```
+    cd monitoring
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    playwright install chromium
 
 ## Authentication (first run)
 
 Run the script once **without** `--headless` so a browser window opens:
 
-```bash
-python scrape_power.py --once
-```
+    python scrape_power.py --once
 
 Complete the CILogon login in the browser. Once authenticated the session is
 saved to `.browser_data/` and future runs can use `--headless`.
@@ -36,27 +32,48 @@ If the session later expires, run without `--headless` again to re-authenticate.
 
 ## Usage
 
-```bash
-# Activate the virtual environment
-source .venv/bin/activate
+Activate the virtual environment:
 
-# Single sample, headless (after first login)
-python scrape_power.py --once --headless
+    source .venv/bin/activate
 
-# Continuous collection every 5 minutes (default interval)
-python scrape_power.py --headless
+Single sample, headless (after first login):
 
-# Continuous collection every 60 seconds
-python scrape_power.py --interval 60 --headless
+    python scrape_power.py --once --headless
 
-# Different row/pod
-python scrape_power.py --row 9 --pod B --headless
+Continuous collection every 5 minutes (default interval):
 
-# Custom output file
-python scrape_power.py --output row9_podA.csv --headless
-```
+    python scrape_power.py --headless
+
+Continuous collection every 60 seconds:
+
+    python scrape_power.py --interval 60 --headless
+
+Different row/pod:
+
+    python scrape_power.py --row 9 --pod B --headless
+
+Custom output file:
+
+    python scrape_power.py --output row9_podA.csv --headless
 
 Press `Ctrl+C` to stop continuous collection gracefully.
+
+**Example output from a continuous run:**
+
+    $ python scrape_power.py --interval 60 --headless
+    MGHPCC Power Monitor
+      API:      https://portal.mghpcc.org/energy/pod/?rownum=9&podletter=A&rtype=json&alerts=true
+      Output:   /home/user/monitoring/power_data.csv
+      Interval: 60s
+      Headless: True
+
+    [2026-04-24T18:35:17+00:00] Even: 327,475W  Odd: 285,123W  Total: 612,598W  (sample #1)
+    [2026-04-24T18:36:18+00:00] Even: 326,190W  Odd: 283,988W  Total: 610,178W  (sample #2)
+    [2026-04-24T18:37:19+00:00] Even: 325,926W  Odd: 283,081W  Total: 609,007W  (sample #3)
+    ^C
+    Shutdown requested, finishing current sample...
+
+    Done. 3 samples written to /home/user/monitoring/power_data.csv
 
 ## Options
 
@@ -88,11 +105,9 @@ Data is appended to the output CSV with these columns:
 | `odd_ic` | Odd side phase C current (A) |
 | `total_watts` | Combined even + odd power (W) |
 
-Example row:
+**Example row:**
 
-```
-2026-04-24T18:35:17+00:00,9,A,327475,483.4,508.8,465.4,285123,426.4,386.3,434.4,612598
-```
+    2026-04-24T18:35:17+00:00,9,A,327475,483.4,508.8,465.4,285123,426.4,386.3,434.4,612598
 
 ## Files
 
