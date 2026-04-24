@@ -1,0 +1,12 @@
+# Browser profile (contains auth cookies/tokens)
+.browser_data/
+
+# Python virtual environment
+.venv/
+
+# Collected data (optional - remove this line to track data files)
+*.csv
+
+# Python bytecode
+__pycache__/
+*.pyc
