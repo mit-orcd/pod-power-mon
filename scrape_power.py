@@ -40,6 +40,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 BROWSER_DATA_DIR = SCRIPT_DIR / ".browser_data"
 BASE_URL = "https://portal.mghpcc.org/energy/pod/"
 
+DEFAULT_ROW = 9
+DEFAULT_POD = "A"
+DEFAULT_INTERVAL = 300      # seconds between samples
+DEFAULT_OUTPUT = "power_data.csv"
+
 CSV_FIELDS = [
     "timestamp",
     "row",
@@ -66,11 +71,11 @@ signal.signal(signal.SIGINT, handle_signal)
 signal.signal(signal.SIGTERM, handle_signal)
 
 
-def json_url(row=9, pod="A"):
+def json_url(row=DEFAULT_ROW, pod=DEFAULT_POD):
     return f"{BASE_URL}?rownum={row}&podletter={pod}&rtype=json&alerts=true"
 
 
-def html_url(row=9, pod="A"):
+def html_url(row=DEFAULT_ROW, pod=DEFAULT_POD):
     return f"{BASE_URL}?rownum={row}&podletter={pod}"
 
 
@@ -200,14 +205,14 @@ def main():
         description="MGHPCC Power Monitoring - Pod Energy Data Collector",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--interval", type=int, default=300,
-                        help="Seconds between samples (default: 300)")
-    parser.add_argument("--output", type=str, default="power_data.csv",
-                        help="Output CSV file (default: power_data.csv)")
-    parser.add_argument("--row", type=int, default=9,
-                        help="Row number (default: 9)")
-    parser.add_argument("--pod", type=str, default="A",
-                        help="Pod letter (default: A)")
+    parser.add_argument("--interval", type=int, default=DEFAULT_INTERVAL,
+                        help=f"Seconds between samples (default: {DEFAULT_INTERVAL})")
+    parser.add_argument("--output", type=str, default=DEFAULT_OUTPUT,
+                        help=f"Output CSV file (default: {DEFAULT_OUTPUT})")
+    parser.add_argument("--row", type=int, default=DEFAULT_ROW,
+                        help=f"Row number (default: {DEFAULT_ROW})")
+    parser.add_argument("--pod", type=str, default=DEFAULT_POD,
+                        help=f"Pod letter (default: {DEFAULT_POD})")
     parser.add_argument("--once", action="store_true",
                         help="Take a single sample and exit")
     parser.add_argument("--headless", action="store_true",
